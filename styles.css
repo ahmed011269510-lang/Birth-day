@@ -1,0 +1,664 @@
+:root {
+  --bg-dark: #0f070c;
+  --bg-glow: #29111e;
+  --card-bg: rgba(34, 15, 25, 0.78);
+  --pink-main: #ff4785;
+  --pink-hover: #ff2e74;
+  --pink-soft: #ff9ebb;
+  --border-pink: rgba(255, 92, 147, 0.35);
+  --text-main: #ffffff;
+  --text-muted: #c7aeb8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at center, var(--bg-glow) 0%, var(--bg-dark) 80%);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 420px;
+  min-height: 100vh;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+/* التحكم في الشاشات */
+.step {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  animation: fadeSlideUp 0.55s ease forwards;
+}
+
+.step.active {
+  display: flex;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.center-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* الخطوط والعناوين */
+.serif-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  line-height: 1.25;
+  font-weight: 700;
+  margin: 12px 0;
+}
+
+.serif-title.large {
+  font-size: 2.6rem;
+}
+
+.pink-italic {
+  color: var(--pink-main);
+  font-style: italic;
+}
+
+.pink-title {
+  color: var(--pink-soft);
+  font-size: 1.75rem;
+}
+
+.kicker {
+  font-size: 0.72rem;
+  letter-spacing: 2.2px;
+  color: var(--pink-soft);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+.quote-text {
+  font-style: italic;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin: 18px 0 26px;
+  max-width: 330px;
+}
+
+/* الأزرار */
+.pink-btn {
+  background: linear-gradient(135deg, #ff528e, #e62e6b);
+  color: #fff;
+  border: none;
+  padding: 15px 34px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(255, 71, 133, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  margin-top: 16px;
+}
+
+.pink-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(255, 71, 133, 0.6);
+}
+
+.outline-btn {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: 0.2s;
+}
+
+.outline-btn:hover {
+  border-color: var(--pink-main);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.actions-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* الشاشة 1: بطاقة الدعوة */
+.invite-card {
+  width: 100%;
+  background: var(--card-bg);
+  border: 1.5px dashed var(--border-pink);
+  border-radius: 26px;
+  padding: 20px 22px 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  margin-bottom: 12px;
+}
+
+.bunting-svg {
+  width: 100%;
+  height: 40px;
+}
+
+.hearts-row {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  color: var(--pink-soft);
+  font-size: 1.2rem;
+  margin: 4px 0 8px;
+}
+
+.avatar-wrapper {
+  margin: 20px auto;
+  width: 145px;
+  height: 165px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid var(--border-pink);
+  box-shadow: 0 10px 25px rgba(255, 71, 133, 0.25);
+}
+
+.birthday-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.event-details {
+  margin: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: #f3e6eb;
+}
+
+.italic-note {
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--pink-soft);
+  margin-top: 12px;
+}
+
+/* الشاشة 2: شاشة الهدية */
+.top-bunting-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background: repeating-linear-gradient(
+    90deg,
+    #ff4785 0px,
+    #ff4785 16px,
+    transparent 16px,
+    transparent 24px
+  );
+  clip-path: polygon(0 0, 100% 0, 96% 100%, 92% 0, 88% 100%, 84% 0, 80% 100%, 76% 0, 72% 100%, 68% 0, 64% 100%, 60% 0, 56% 100%, 52% 0, 48% 100%, 44% 0, 40% 100%, 36% 0, 32% 100%, 28% 0, 24% 100%, 20% 0, 16% 100%, 12% 0, 8% 100%, 4% 0, 0 100%);
+}
+
+.crown-icon {
+  font-size: 1.8rem;
+  margin: 8px 0;
+}
+
+.dots {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.dot.active {
+  background: var(--pink-main);
+}
+
+/* الشاشة 3: التورتة والشمعة */
+.cake-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.candle {
+  width: 10px;
+  height: 36px;
+  background: linear-gradient(#fff, #ffd1e0);
+  border-radius: 4px 4px 0 0;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.wick {
+  width: 2px;
+  height: 6px;
+  background: #333;
+  position: absolute;
+  top: -6px;
+}
+
+.flame {
+  width: 14px;
+  height: 22px;
+  background: radial-gradient(circle at bottom, #fff7ad 10%, #ff9d00 60%, #ff3c00 100%);
+  border-radius: 50% 50% 35% 35%;
+  position: absolute;
+  top: -26px;
+  box-shadow: 0 0 18px #ff9d00, 0 0 35px #ff4785;
+  animation: flicker 0.6s infinite alternate;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.flame.out {
+  opacity: 0;
+  transform: scale(0);
+}
+
+@keyframes flicker {
+  from { transform: scale(1) rotate(-2deg); }
+  to { transform: scale(1.08) rotate(2deg); }
+}
+
+.cake-tier {
+  border-radius: 10px 10px 4px 4px;
+  position: relative;
+}
+
+.tier-top {
+  width: 85px;
+  height: 34px;
+  background: #ff2e74;
+}
+
+.tier-mid {
+  width: 120px;
+  height: 38px;
+  background: #9e1946;
+}
+
+.tier-bottom {
+  width: 155px;
+  height: 44px;
+  background: #590d28;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 12px;
+}
+
+.cake-dots span {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #ff85ad;
+  border-radius: 50%;
+  margin: 0 6px;
+}
+
+.cake-plate {
+  width: 185px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+.sub-kicker {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: var(--pink-soft);
+  margin: 10px 0 4px;
+}
+
+/* الشاشة 4: الظرف */
+.envelope-wrapper {
+  cursor: pointer;
+  margin-bottom: 28px;
+  transition: transform 0.3s ease;
+}
+
+.envelope-wrapper:hover {
+  transform: scale(1.04);
+}
+
+.envelope {
+  width: 310px;
+  height: 200px;
+  background: #2b1320;
+  border: 1.5px solid var(--border-pink);
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 155px solid transparent;
+  border-right: 155px solid transparent;
+  border-top: 115px solid #3d1b2e;
+}
+
+.envelope-seal {
+  width: 54px;
+  height: 54px;
+  background: linear-gradient(135deg, #ff5c93, #d92662);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  margin-top: 18px;
+  box-shadow: 0 0 20px rgba(255, 71, 133, 0.7);
+  font-size: 1.3rem;
+}
+
+/* الشاشة 5: الرسالة */
+.letter-card {
+  width: 100%;
+  background: var(--card-bg);
+  border: 1px solid var(--border-pink);
+  border-radius: 24px;
+  padding: 28px 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.letter-badge {
+  font-size: 1.4rem;
+  margin-bottom: 6px;
+}
+
+.letter-body {
+  text-align: left;
+  color: #f0dfe5;
+  font-size: 0.96rem;
+  line-height: 1.75;
+  margin: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.letter-divider {
+  color: var(--pink-main);
+  margin: 14px 0 8px;
+}
+
+.signature {
+  font-size: 1.65rem;
+  margin-top: 2px;
+}
+
+/* الشاشة 6: الصور */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  width: 100%;
+}
+
+.photo-card {
+  aspect-ratio: 1 / 1.15;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid var(--border-pink);
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.photo-card:hover {
+  transform: scale(1.03);
+}
+
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.88);
+  transition: filter 0.3s ease;
+}
+
+.photo-card.revealed img {
+  filter: brightness(1.05);
+}
+
+/* الشاشة 7: مشغل الموسيقى */
+.player-card {
+  width: 100%;
+  background: var(--card-bg);
+  border: 1px solid var(--border-pink);
+  border-radius: 28px;
+  padding: 28px 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.vinyl-disc {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #111 28%, #1e1e1e 30%, #0b0b0b 45%, #222 47%, #0d0d0d 70%, #1a1a1a 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8);
+  border: 2px solid #2a2a2a;
+}
+
+.vinyl-disc.spinning {
+  animation: spinDisc 6s linear infinite;
+}
+
+@keyframes spinDisc {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.vinyl-label {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #d9829b;
+  color: #1f0a12;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+  font-size: 0.65rem;
+  position: relative;
+}
+
+.vinyl-label::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: #0f070c;
+  border-radius: 50%;
+  margin-top: 4px;
+}
+
+.song-info {
+  text-align: left;
+  margin-bottom: 14px;
+}
+
+.song-info h3 {
+  font-size: 1.2rem;
+}
+
+.song-info p {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.progress-area input[type="range"],
+.volume-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--pink-main);
+  cursor: pointer;
+}
+
+.time-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.player-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 26px;
+  margin: 18px 0;
+}
+
+.ctrl-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.play-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--pink-main);
+  border: none;
+  color: #fff;
+  font-size: 1.3rem;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(255, 71, 133, 0.5);
+}
+
+.volume-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 70%;
+  margin: 0 auto;
+  font-size: 0.85rem;
+}
+
+/* الشاشة 8 و 9: السؤال التفاعلي والنهاية */
+.sticker-circle {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 18px auto;
+  box-shadow: 0 10px 30px rgba(255, 71, 133, 0.3);
+}
+
+.cute-face {
+  font-size: 2.6rem;
+}
+
+.yes-no-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.no-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 13px 24px;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  margin-top: 16px;
+}
+
+.hug-animation {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.hug-emoji {
+  font-size: 4rem;
+  animation: bounceHug 1.2s infinite alternate;
+}
+
+@keyframes bounceHug {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
+}
